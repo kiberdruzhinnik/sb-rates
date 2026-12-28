@@ -53,7 +53,7 @@ The Linux-specific `src-tauri/tauri.linux.conf.json` also selects AppImage as th
 
 ## GitHub release builds
 
-The `.github/workflows/release.yml` workflow builds Linux x86_64 AppImage and macOS arm64 DMG assets when a `v*` tag is pushed. It also supports manual dispatch and uploads assets to a draft GitHub release. The macOS job uses an Apple Silicon GitHub-hosted runner.
+The `.github/workflows/release.yml` workflow builds Linux x86_64 AppImage and macOS arm64 DMG assets when a `v*` tag is pushed. It also supports manual dispatch and uploads assets to a draft GitHub release. The macOS job uses an Apple Silicon GitHub-hosted runner. The manually dispatched `.github/workflows/debug-macos.yml` workflow builds an ad-hoc signed macOS arm64 debug app and uploads it as a 14-day workflow artifact.
 
 ## Smoke check
 
