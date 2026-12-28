@@ -26,22 +26,11 @@ jobs:
       - name: Run Rust tests
         run: cargo test
 
-      - name: Build ad-hoc signed debug app
+      - name: Build and upload ad-hoc signed debug app
+        uses: tauri-apps/tauri-action@v1
         env:
           APPLE_SIGNING_IDENTITY: '-'
-        run: cargo tauri build --debug --target aarch64-apple-darwin
-
-      - name: Archive app bundle
-        shell: bash
-        run: |
-          MAC_APP_PATH="$(find 'target/debug/bundle/macos' -maxdepth 1 -name '*.app' -print -quit)"
-          test -n "$MAC_APP_PATH"
-          ditto -c -k --sequesterRsrc --keepParent "$MAC_APP_PATH" 'target/debug/bundle/StatusBank-Top-Up-Calculator-macos-arm64-debug.app.zip'
-
-      - name: Upload debug app bundle
-        uses: actions/upload-artifact@v4
         with:
-          name: statusbank-macos-arm64-debug
-          path: target/debug/bundle/StatusBank-Top-Up-Calculator-macos-arm64-debug.app.zip
-          if-no-files-found: error
-          retention-days: 14
+          args: --debug --target aarch64-apple-darwin
+          uploadWorkflowArtifacts: true
+          workflowArtifactNamePattern: statusbank-macos-arm64-debug
