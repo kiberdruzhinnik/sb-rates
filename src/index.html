@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>StatusBank Top-Up Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CARD FUNDING ESTIMATE</p>
+          <h1>StatusBank top-up</h1>
+        </div>
+        <button id="refresh-button" class="icon-button" type="button" aria-label="Refresh exchange rates" aria-busy="false">
+          <span class="refresh-icon" aria-hidden="true">↻</span>
+        </button>
+      </header>
+
+      <section class="panel inputs-panel" aria-labelledby="purchase-heading">
+        <div class="section-heading">
+          <h2 id="purchase-heading">Purchase</h2>
+          <span id="source-badge" class="source-badge source-unavailable">Rates unavailable</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="amount-usd">Purchase amount</label>
+            <div class="input-wrap">
+              <input id="amount-usd" name="amount-usd" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="amount-error">
+              <span class="unit">USD</span>
+            </div>
+            <p id="amount-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="balance-byn">Card balance</label>
+            <div class="input-wrap">
+              <input id="balance-byn" name="balance-byn" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="balance-error">
+              <span class="unit">BYN</span>
+            </div>
+            <p id="balance-error" class="field-error" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-card" aria-labelledby="result-heading">
+        <div class="result-label-row">
+          <h2 id="result-heading">RUB to top up</h2>
+          <span class="result-mark" aria-hidden="true">₽</span>
+        </div>
+        <div class="result-row">
+          <output id="whole-rub-result" class="result-value" aria-live="polite">—</output>
+          <button id="copy-button" class="copy-button" type="button" disabled>Copy</button>
+        </div>
+        <p id="result-note" class="result-note">Enter an amount and load exchange rates.</p>
+        <dl class="breakdown">
+          <div><dt>Purchase cost</dt><dd id="purchase-cost-result">— BYN</dd></div>
+          <div><dt>Additional BYN</dt><dd id="required-byn-result">— BYN</dd></div>
+          <div><dt>Minimum RUB</dt><dd id="minimum-rub-result">— RUB</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel rates-panel" aria-labelledby="rates-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CARD EXCHANGE RATES</p>
+            <h2 id="rates-heading">Rates</h2>
+          </div>
+          <span id="stale-note" class="stale-note" hidden>Last refresh failed</span>
+        </div>
+        <div class="rate-fields">
+          <div class="field">
+            <label for="usd-rate">BYN per 1 USD</label>
+            <input id="usd-rate" name="usd-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="Unavailable" aria-describedby="usd-rate-error">
+            <p id="usd-rate-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="rub-rate">BYN per 1 RUB</label>
+            <input id="rub-rate" name="rub-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="Unavailable" aria-describedby="rub-rate-error">
+            <p id="rub-rate-error" class="field-error" aria-live="polite"></p>
+          </div>
+        </div>
+        <dl class="timestamps">
+          <div><dt>Bank updated</dt><dd id="bank-updated-at">—</dd></div>
+          <div><dt>Retrieved</dt><dd id="retrieved-at">—</dd></div>
+        </dl>
+      </section>
+
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+      <footer>
+        <span>Rates for StatusBank card transactions</span>
+        <a id="official-rates-link" href="https://stbank.by/rates/">Official rates ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>

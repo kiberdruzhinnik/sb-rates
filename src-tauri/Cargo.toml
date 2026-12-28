@@ -1,0 +1,28 @@
+[package]
+name = "status-bank-rates"
+version = "0.1.0"
+description = "StatusBank card top-up calculator"
+authors = ["StatusBank Top-Up Calculator"]
+edition = "2021"
+
+[lib]
+name = "status_bank_rates_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-store = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+reqwest = { version = "0.12", features = ["rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+rust_decimal = { version = "1", features = ["serde"] }
+time = { version = "0.3", features = ["formatting", "macros"] }
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"
